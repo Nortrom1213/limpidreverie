@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>404 — Limpid Reverie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070B10">
+<link rel="icon" href="/media/brand/icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Noto Serif SC"; src: url(/media/fonts/serif-sc.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+html, body { height: 100%; margin: 0; }
+body { position: relative; overflow: hidden; height: 100dvh; background: linear-gradient(#05080c, #16212c 56%, #dfe7ec 56%, #c3d3dc); color: #eef2f5; font: 400 15px/1.9 "Noto Serif SC", "Songti SC", serif; letter-spacing: .12em; }
+.m { position: absolute; left: 50%; top: 56%; width: min(34vw, 210px); aspect-ratio: 1; border-radius: 50%; }
+.m.a { transform: translate(-50%, -128%); background: url(/media/art/moon-flat.webp) center / 106%; -webkit-mask: radial-gradient(circle at 30% 50%, transparent 58%, #000 61%); mask: radial-gradient(circle at 30% 50%, transparent 58%, #000 61%); }
+.m.b { transform: translate(-50%, 44%); background: #6f9db8; opacity: .42; filter: blur(5px); -webkit-mask: radial-gradient(circle at 30% 50%, transparent 58%, #000 64%); mask: radial-gradient(circle at 30% 50%, transparent 58%, #000 64%); }
+a { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); padding: 34px 20px 14px; color: #1b2329; text-decoration: none; white-space: nowrap; }
+a::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 22px; background: currentColor; transition: height .6s cubic-bezier(.2,.7,.2,1); }
+a:hover::before, a:focus-visible::before { height: 30px; } a:focus-visible { outline: none; }
+</style>
+</head>
+<body>
+<div class="m a"></div><div class="m b"></div>
+<a href="/" id="b">回到水面</a>
+<script>
+var L = ''; try { L = localStorage.getItem('lr-proto-lang') || ''; } catch (e) { } L = L || (navigator.language || 'zh').slice(0, 2);
+if (L !== 'zh') document.getElementById('b').textContent = L === 'fr' ? 'Remonter à la surface' : 'Back to the surface';
+document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L === 'fr' ? 'fr-CA' : 'en';
+</script>
+</body>
+</html>
