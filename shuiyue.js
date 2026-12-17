@@ -77,6 +77,7 @@
     { n: 'Bluesky', u: 'https://bsky.app/profile/limpidreverie.com' },
     { n: 'YouTube', u: 'https://www.youtube.com/@LimpidReverie' },
     { n: 'Instagram', u: 'https://www.instagram.com/limpidreverie/' },
+    { n: 'LinkedIn', u: 'https://www.linkedin.com/company/limpidreverie/' },
     { n: 'itch.io', u: 'https://limpidreverie.itch.io/' },
     { n: 'Bilibili', zh: '哔哩哔哩', u: 'https://space.bilibili.com/2119227309' }
   ];
