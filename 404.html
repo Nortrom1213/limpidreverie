@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>404 — Limpid Reverie</title>
@@ -21,10 +21,10 @@ a:hover::before, a:focus-visible::before { height: 30px; } a:focus-visible { out
 </head>
 <body>
 <div class="m a"></div><div class="m b"></div>
-<a href="/" id="b">回到水面</a>
+<a href="/" id="b">Back to the surface</a>
 <script>
-var L = ''; try { L = localStorage.getItem('lr-proto-lang') || ''; } catch (e) { } L = L || (navigator.language || 'zh').slice(0, 2);
-if (L !== 'zh') document.getElementById('b').textContent = L === 'fr' ? 'Remonter à la surface' : 'Back to the surface';
+var L = 'en'; try { L = localStorage.getItem('lr-lang') || L; } catch (e) { }
+if (L !== 'en') document.getElementById('b').textContent = L === 'fr' ? 'Remonter à la surface' : '回到水面';
 document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L === 'fr' ? 'fr-CA' : 'en';
 </script>
 </body>

@@ -605,7 +605,7 @@
       try { this.size(); this.cur.layout(this.W, this.H); } catch (e) { console.error(e); }
     }
     LR.dive.fill();
-    try { localStorage.setItem('lr-proto-lang', L); } catch (e) { }
+    /* remembered only when a visitor presses a language button, see start */
   };
   app.tick = function (now) {
     var self = app, t = now / 1000, dt = Math.min(0.05, Math.max(0, t - self.last));
@@ -616,14 +616,14 @@
     window.requestAnimationFrame(app.tick);
   };
   app.start = function () {
-    var self = this, i, b, L = 'zh';
-    /* a link may name the language (?lang=fr); then what was chosen last time; then what the browser speaks */
+    var self = this, i, b, L;
+    /* a link may name the language (?lang=fr); then what the visitor chose last time; otherwise English */
     L = (/[?&]lang=(zh|en|fr)\b/.exec(location.search) || [])[1];
-    if (!L) try { L = localStorage.getItem('lr-proto-lang'); } catch (e) { }
-    if (!STR[L]) { L = String(navigator.language || 'zh').slice(0, 2).toLowerCase(); if (!STR[L]) L = 'en'; }
+    if (!L) try { L = localStorage.getItem('lr-lang'); } catch (e) { }
+    if (!STR[L]) L = 'en';
     LR.dive.init();
     b = document.querySelectorAll('.lang button');
-    for (i = 0; i < b.length; i++) b[i].addEventListener('click', function () { self.setLang(this.getAttribute('data-lang')); });
+    for (i = 0; i < b.length; i++) b[i].addEventListener('click', function () { var v = this.getAttribute('data-lang'); self.setLang(v); try { localStorage.setItem('lr-lang', v); } catch (e) { } });
     document.getElementById('replay').addEventListener('click', function () { if (self.cur) self.go(self.cur.id, true); });
     var rz = 0;
     window.addEventListener('resize', function () {
